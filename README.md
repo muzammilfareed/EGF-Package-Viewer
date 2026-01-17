@@ -1,0 +1,3 @@
+# EGF Package Viewer - Quick Start Guide
+
+**EGF Package Viewer** is a tool designed to inspect the contents of EGF files (e.g., the EGF core file structure, the EGF Sequence, XML scene files, and packaged assets such as text, images, and audio). In the Resources section, each underlying file is listed only once (duplicates are deduplicated by path). Note that the displayed ID and role values come from the first occurrence of that resource in the package, even if the same file is referenced elsewhere with different metadata.

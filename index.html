@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EGF Package Viewer</title>
+    <link rel="stylesheet" href="./fonts/inter.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./jszip.min.js"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <h1>EGF Package Viewer</h1>
+        <p>Inspect EGF packages with ease</p>
+      </header>
+
+      <main>
+        <section id="upload-section" class="upload-section">
+          <div class="drop-zone" id="drop-zone">
+            <div class="icon">📂</div>
+            <h2>Drag & Drop your .egf file here</h2>
+            <p>or</p>
+            <button
+              class="btn-primary"
+              onclick="document.getElementById('file-input').click()"
+            >
+              Browse Files
+            </button>
+            <input type="file" id="file-input" accept=".egf,.zip" hidden />
+          </div>
+          <div
+            id="error-message"
+            class="error-message"
+            style="display: none"
+          ></div>
+        </section>
+
+        <div id="content-area" class="content-area" style="display: none">
+          <div class="metadata-card glass-panel">
+            <div class="cover-image-container">
+              <img
+                id="cover-image"
+                src=""
+                alt="Cover Image"
+                style="display: none"
+              />
+              <div id="no-cover" class="no-cover">No Cover</div>
+            </div>
+            <div class="metadata-info">
+              <h2 id="game-title">Game Title</h2>
+              <div class="meta-row">
+                <span class="label">Creator:</span>
+                <span id="game-author" class="value">-</span>
+              </div>
+              <div class="meta-row">
+                <span class="label">Language:</span>
+                <span id="game-language" class="value">-</span>
+              </div>
+              <div class="meta-row" id="row-description" style="display: none">
+                <span class="label">Description:</span>
+                <span id="game-description" class="value">-</span>
+              </div>
+              <div class="meta-row">
+                <span class="label">Date:</span>
+                <span id="game-date" class="value">-</span>
+              </div>
+              <div class="meta-row">
+                <span class="label">EGF Version:</span>
+                <span id="game-version" class="value">-</span>
+              </div>
+
+              <div
+                id="extra-metadata"
+                style="display: none; margin-top: 1rem; padding-top: 1rem"
+              >
+                <div class="meta-row">
+                  <span class="label">Identifier:</span>
+                  <span id="game-identifier" class="value monospace">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="label">Publisher:</span>
+                  <span id="game-publisher" class="value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="label">Subject:</span>
+                  <span id="game-subject" class="value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="label">Rights:</span>
+                  <span id="game-rights" class="value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="label">Source:</span>
+                  <span id="game-source" class="value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="label">Contributor:</span>
+                  <span id="game-contributor" class="value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="label">Type:</span>
+                  <span id="game-type" class="value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="label">Format:</span>
+                  <span id="game-format" class="value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="label">Relation:</span>
+                  <span id="game-relation" class="value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="label">Coverage:</span>
+                  <span id="game-coverage" class="value">-</span>
+                </div>
+                <div class="meta-row">
+                  <span class="label">Last Modified:</span>
+                  <span id="game-modified" class="value">-</span>
+                </div>
+              </div>
+
+              <div style="text-align: center; margin-top: 1rem">
+                <button id="toggle-metadata-btn" class="btn-small">
+                  Show More
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="manifest-panel glass-panel">
+            <div class="panel-header">
+              <h3>Manifest Items</h3>
+              <span id="manifest-count" class="count-badge">0 items</span>
+            </div>
+            <div id="manifest-list" class="manifest-list">
+              <!-- Manifest items will be injected here -->
+            </div>
+          </div>
+
+          <div class="sequence-panel glass-panel">
+            <div class="panel-header">
+              <h3>EGF Sequence</h3>
+              <span id="sequence-count" class="count-badge">0 scenes</span>
+            </div>
+            <div id="sequence-list" class="sequence-list">
+              <!-- Sequence items will be injected here -->
+            </div>
+          </div>
+
+          <div class="audio-control-panel glass-panel">
+            <div class="panel-header">
+              <h3>Resources Preview</h3>
+              <span id="resources-count" class="count-badge">0 resources</span>
+            </div>
+            <div id="resources-list" class="resources-list">
+              <!-- Resource items will be injected here -->
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
